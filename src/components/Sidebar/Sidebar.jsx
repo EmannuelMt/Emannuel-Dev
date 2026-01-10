@@ -1,6 +1,7 @@
 import React, { useState, useCallback, memo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import profilePhoto from '../../assets/images/profilePhoto.jpg';
 import {
   FiHome,
   FiBarChart2,
@@ -150,9 +151,8 @@ const PremiumNavbar = ({ onLogout }) => {
 
   const user = { 
     displayName: 'Admin Emannuel Dev', 
-    photoURL: 'https://ui-avatars.com/api/?name=Admin+EmannuelDev&background=16a34a&color=fff&bold=true' 
+    photoURL: profilePhoto
   };
-
   const menuItems = [
     { icon: FiUser, label: 'Meu Perfil', onClick: () => { navigate('/profile'); closeAll(); } },
     { icon: FiSettings, label: 'Configurações', onClick: () => { navigate('/settings'); closeAll(); } },
@@ -357,18 +357,6 @@ const PremiumNavbar = ({ onLogout }) => {
                       <FiChevronRight className="nav-item-chevron" size={16} />
                     </Link>
                   ))}
-                </div>
-
-                {/* Card Premium */}
-                <div className="sidebar-premium-card">
-                  <FiZap className="sidebar-premium-icon" size={20} />
-                  <div className="sidebar-premium-title">Seja Premium</div>
-                  <div className="sidebar-premium-description">
-                    Acesse mapas em tempo real e relatórios avançados.
-                  </div>
-                  <button className="sidebar-premium-btn">
-                    Upgrade Agora
-                  </button>
                 </div>
               </div>
 

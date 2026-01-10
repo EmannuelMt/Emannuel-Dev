@@ -4,9 +4,9 @@ import './NotificationPanel.css';
 
 export default function NotificationPanel({ modal }) {
   const notifications = [
-    { id: 1, title: 'Alerta de rota', message: 'Trânsito intenso na Rodovia BR-101.' },
-    { id: 2, title: 'Novo motorista', message: 'João Silva foi registrado com sucesso.' },
-    { id: 3, title: 'Relatório pronto', message: 'Relatório semanal disponível para download.' }
+    { id: 1, title: 'Novo projeto', message: 'Orçamento solicitado para landing page premium.' },
+    { id: 2, title: 'Contato recebido', message: 'Maria Santos entrou em contato via formulário.' },
+    { id: 3, title: 'Atualização do portfólio', message: 'Novo projeto adicionado à galeria de trabalhos.' }
   ];
 
   return (

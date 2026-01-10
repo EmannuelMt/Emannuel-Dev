@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useInView, animate } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import profilePhoto from '../assets/images/profilePhoto.jpg';
 import { 
   FaReact, 
   FaNodeJs, 
@@ -46,7 +48,9 @@ import {
   FaCrown,
   FaGem,
   FaShoppingCart,
-  FaPaperPlane
+  FaPaperPlane,
+  FaTruck,
+  FaUtensils
 } from 'react-icons/fa';
 import { 
   SiTypescript, 
@@ -243,6 +247,7 @@ const Homepage = () => {
   const [activePlan, setActivePlan] = useState(2);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const heroRef = useRef(null);
+  const navigate = useNavigate();
   const { scrollY } = useScroll();
   
   // Parallax transforms
@@ -302,108 +307,118 @@ const Homepage = () => {
       ]
     },
     projects: [
-      { 
-        id: 1, 
-        name: "E-commerce Enterprise", 
-        tech: ["React", "Node.js", "MongoDB", "Redis", "Docker"], 
-        description: "Plataforma de e-commerce escalável com mais de 10k produtos, sistema de recomendação IA e analytics em tempo real.",
-        icon: <FaShoppingCart />,
+      {
+        id: 1,
+        name: "Ecos Da Realidade",
+        tech: ["React", "Node.js", "MongoDB", "Socket.io"],
+        description: "Comunidade de RPG Open Source. Plataforma web para jogadores de RPG com recursos, fórum e sistema de criação de personagens.",
+        icon: <FaUsers />,
         color: "#8B5CF6",
-        features: ["Gateway de Pagamento", "CDN Global", "Cache Redis", "Microservices"]
+        features: ["1.5K+ Usuários ativos", "500+ Recursos disponíveis", "Sistema de Personagens", "Fórum Comunitário"],
+        status: "Em Desenvolvimento",
+        year: "2024",
+        duration: "10 semanas",
+        category: "community",
+        priority: 4,
+        team: "3 pessoas",
+        completion: "Completo"
       },
-      { 
-        id: 2, 
-        name: "FinTech Platform", 
-        tech: ["Vue.js", "Python", "PostgreSQL", "Kubernetes"], 
-        description: "Sistema financeiro com processamento de transações, relatórios customizados e compliance automatizado.",
+      {
+        id: 2,
+        name: "Grupo Almeida Capital",
+        tech: ["Next.js", "TypeScript", "PostgreSQL", "AWS"],
+        description: "Plataforma Corporativa Premium. Plataforma corporativa para empresa de consultoria e gestão de investimentos com presença digital sólida.",
         icon: <FaChartLine />,
         color: "#10B981",
-        features: ["Real-time Analytics", "Security Audit", "Auto-scaling", "Multi-tenant"]
+        features: ["+200/mês Leads gerados", "95/100 Performance SEO", "Dashboard Executivo", "Sistema de Gestão"],
+        status: "Destaque",
+        year: "2024",
+        duration: "6 semanas",
+        category: "corporate",
+        priority: 3,
+        team: "2 pessoas",
+        completion: "Completo"
       },
-      { 
-        id: 3, 
-        name: "HealthTech Mobile", 
-        tech: ["React Native", "GraphQL", "Firebase", "AWS"], 
-        description: "Aplicativo móvel para monitoramento de saúde com integração wearables e telemedicina.",
-        icon: <FaMobileAlt />,
+      {
+        id: 3,
+        name: "Transita.AI",
+        tech: ["React", "Python", "TensorFlow", "Docker"],
+        description: "Solução Inteligente de Logística. Sistema inteligente para otimização de operações logísticas com insights em tempo real sobre rotas e desempenho.",
+        icon: <FaTruck />,
         color: "#3B82F6",
-        features: ["Video Call", "Data Sync", "Push Notifications", "Offline Mode"]
-      },
-      { 
-        id: 4, 
-        name: "Real-time Dashboard", 
-        tech: ["Next.js", "TypeScript", "Elasticsearch", "Socket.io"], 
-        description: "Dashboard empresarial com visualização de dados em tempo real e machine learning integrado.",
-        icon: <FaGlobe />,
-        color: "#F59E0B",
-        features: ["Live Updates", "Custom Reports", "Alert System", "Data Export"]
+        features: ["25% Redução de custos", "30% Otimização de rotas", "Insights em Tempo Real", "Machine Learning"],
+        status: "Em Desenvolvimento",
+        year: "2025",
+        duration: "12 semanas",
+        category: "saas",
+        priority: 2,
+        team: "4 pessoas",
+        completion: "Em Andamento"
       }
     ],
     plans: [
       {
         id: 1,
-        name: "Startup",
-        price: "R$ 3.900",
-        period: "por projeto",
-        icon: <FaRocket />,
+        name: "Cardápio Online",
+        price: "R$ 1.200",
+        period: "à vista",
+        duration: "1-2 semanas",
+        icon: <FaShoppingCart />,
         color: "#10B981",
+        category: "Food Tech",
+        description: "Sistema de cardápio digital com pedidos online e integração com WhatsApp.",
+        bestFor: ["Restaurantes", "Lanchonetes", "Bares"],
+        technologies: ["Menu interativo", "Pedidos via WhatsApp", "Admin dashboard", "Atualização em tempo real"],
         features: [
-          "Site responsivo (até 8 páginas)",
-          "Design customizado",
-          "SEO otimizado",
-          "Formulário de contato",
-          "Integração com redes sociais",
-          "Backup automático",
-          "Suporte 30 dias"
+          "Menu interativo",
+          "Pedidos via WhatsApp",
+          "Admin dashboard",
+          "Atualização em tempo real"
         ],
         popular: false,
-        highlight: "Ideal para negócios iniciais"
+        highlight: "Perfeito para estabelecimentos"
       },
       {
         id: 2,
-        name: "Professional",
-        price: "R$ 7.900",
-        period: "por projeto",
-        icon: <FaCrown />,
+        name: "Landing Page Premium",
+        price: "R$ 1.500",
+        period: "à vista",
+        duration: "1 semana",
+        icon: <FaRocket />,
         color: "#8B5CF6",
+        category: "Web",
+        description: "Página de conversão otimizada para capturar leads e gerar vendas.",
+        bestFor: ["Startups", "Profissionais", "Campanhas"],
+        technologies: ["Design responsivo", "SEO otimizado", "Formulários inteligentes", "Analytics integrado"],
         features: [
-          "Sistema web completo",
-          "Dashboard administrativo",
-          "API REST personalizada",
-          "Banco de dados otimizado",
-          "Autenticação segura",
-          "Relatórios avançados",
-          "Integração com APIs externas",
-          "Cache e performance",
-          "Monitoramento básico",
-          "Suporte 90 dias"
+          "Design responsivo",
+          "SEO otimizado",
+          "Formulários inteligentes",
+          "Analytics integrado"
         ],
         popular: true,
-        highlight: "Mais escolhido por empresas"
+        highlight: "Mais Popular"
       },
       {
         id: 3,
-        name: "Enterprise",
-        price: "Sob consulta",
-        period: "",
-        icon: <FaGem />,
+        name: "Sites para Restaurantes",
+        price: "R$ 3.500",
+        period: "à vista",
+        duration: "",
+        icon: <FaUtensils />,
         color: "#F59E0B",
+        category: "Food Tech",
+        description: "Solução completa para restaurantes com cardápio, pedidos e delivery.",
+        bestFor: ["Restaurantes", "Pizzarias", "Food Trucks"],
+        technologies: ["Integração delivery", "Sistema de reservas", "Cardápio digital", "Pagamentos online"],
         features: [
-          "Arquitetura escalável",
-          "Microservices",
-          "CI/CD Pipeline",
-          "Kubernetes Cluster",
-          "Monitoramento 24/7",
-          "Backup em multi-cloud",
-          "Security Audit",
-          "Load Balancing",
-          "Disaster Recovery",
-          "Suporte dedicado",
-          "Consultoria técnica",
-          "Team Training"
+          "Integração delivery",
+          "Sistema de reservas",
+          "Cardápio digital",
+          "Pagamentos online"
         ],
         popular: false,
-        highlight: "Para operações críticas"
+        highlight: "Solução completa"
       }
     ],
     faqs: [
@@ -434,11 +449,11 @@ const Homepage = () => {
       }
     ],
     contact: {
-      email: "contato@devfullstack.com.br",
-      whatsapp: "+55 (11) 98765-4321",
+      email: "emannueldevfullstacksolutions@gmail.com",
+      whatsapp: "+55 (62) 98431-7595",
       linkedin: "linkedin.com/in/devfullstackbr",
-      github: "github.com/devfullstack",
-      phone: "+55 (11) 3456-7890"
+      github: "https://github.com/EmannuelMt",
+      phone: "+55 (62) 98431-7595"
     }
   };
 
@@ -463,6 +478,44 @@ const Homepage = () => {
 
   const toggleFaq = (index) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
+  };
+
+  // Função para lidar com o envio do formulário de contato
+  const handleContactSubmit = (e) => {
+    e.preventDefault();
+
+    // Pegar os valores do formulário
+    const formData = new FormData(e.target);
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const subject = formData.get('subject') || 'Contato via site';
+    const message = formData.get('message');
+
+    // Criar mensagem para WhatsApp
+    const whatsappMessage = `*Nova mensagem - Site Emannuel Dev*
+
+👤 *Nome:* ${name}
+📧 *Email:* ${email}
+🎯 *Assunto:* ${subject}
+💬 *Mensagem:* ${message}
+
+---
+*Enviado através do formulário de contato da página inicial*`;
+
+    // Codificar a mensagem para URL
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+
+    // Número do WhatsApp (removendo formatação)
+    const whatsappNumber = '5562984317595';
+
+    // Criar URL do WhatsApp
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+    // Abrir WhatsApp em nova aba
+    window.open(whatsappUrl, '_blank');
+
+    // Limpar o formulário
+    e.target.reset();
   };
 
   return (
@@ -696,19 +749,20 @@ const Homepage = () => {
             >
               <div className="about-me-card-visual">
                 <div className="about-me-avatar">
-                  <motion.div
+                  <motion.img
+                    src={profilePhoto}
+                    alt="Emannuel Matos"
+                    className="profile-photo"
                     animate={{ 
-                      y: [0, -20, 0],
-                      rotate: [0, 5, -5, 0]
+                      y: [0, -10, 0],
+                      scale: [1, 1.05, 1]
                     }}
                     transition={{
                       duration: 4,
                       repeat: Infinity,
                       ease: "easeInOut"
                     }}
-                  >
-                    <FaCode />
-                  </motion.div>
+                  />
                 </div>
 
                 <div className="about-me-stats-visual">
@@ -988,6 +1042,13 @@ const Homepage = () => {
                   </div>
                   <div className="project-title-wrapper">
                     <h3 className="project-title">{project.name}</h3>
+                    <div className="project-meta">
+                      <span className="project-year">{project.year}</span>
+                      <span className="project-duration">{project.duration}</span>
+                      <span className={`project-status ${project.status.toLowerCase().replace(' ', '-')}`}>
+                        {project.status}
+                      </span>
+                    </div>
                     <div className="project-tech">
                       {project.tech.map((tech, i) => (
                         <span key={i} className="tech-tag">{tech}</span>
@@ -997,6 +1058,21 @@ const Homepage = () => {
                 </div>
 
                 <p className="project-description">{project.description}</p>
+
+                <div className="project-details">
+                  <div className="detail-item">
+                    <FaUsers />
+                    <span>{project.team}</span>
+                  </div>
+                  <div className="detail-item">
+                    <FaBolt />
+                    <span>Prioridade {project.priority}</span>
+                  </div>
+                  <div className="detail-item">
+                    <FaCheck />
+                    <span>{project.completion}</span>
+                  </div>
+                </div>
 
                 <div className="project-features">
                   {project.features.map((feature, i) => (
@@ -1012,6 +1088,7 @@ const Homepage = () => {
                     className="btn btn-outline"
                     whileHover={{ x: 5 }}
                     whileTap={{ scale: 0.95 }}
+                    onClick={() => navigate('/portfolio')}
                   >
                     <FaExpandArrowsAlt />
                     Ver Detalhes
@@ -1020,6 +1097,7 @@ const Homepage = () => {
                     className="btn btn-primary"
                     whileHover={{ x: 5 }}
                     whileTap={{ scale: 0.95 }}
+                    onClick={() => navigate('/portfolio')}
                   >
                     <FaCode />
                     Ver Código
@@ -1077,16 +1155,40 @@ const Homepage = () => {
                 )}
 
                 <div className="plan-header">
+                  <div className="plan-category">{plan.category}</div>
                   <div className="plan-icon" style={{ color: plan.color }}>
                     {plan.icon}
                   </div>
                   <h3 className="plan-name">{plan.name}</h3>
+                  <p className="plan-description">{plan.description}</p>
                   <div className="plan-highlight">{plan.highlight}</div>
+                </div>
+
+                <div className="plan-details">
+                  <div className="plan-best-for">
+                    <h4>Melhor para:</h4>
+                    <ul>
+                      {plan.bestFor.map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  
+                  <div className="plan-technologies">
+                    <h4>Tecnologias:</h4>
+                    <p>Inclui:</p>
+                    <ul>
+                      {plan.technologies.map((tech, i) => (
+                        <li key={i}>{tech}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
                 <div className="plan-price">
                   <span className="price">{plan.price}</span>
-                  {plan.period && <span className="period">/{plan.period}</span>}
+                  <span className="period">{plan.period}</span>
+                  {plan.duration && <span className="duration">{plan.duration}</span>}
                 </div>
 
                 <ul className="plan-features">
@@ -1223,8 +1325,8 @@ const Homepage = () => {
                   </div>
                 </motion.a>
 
-                <motion.a 
-                  href={`https://wa.me/${developerInfo.contact.whatsapp.replace(/\D/g, '')}`}
+                <motion.a
+                  href={`https://wa.me/5562984317595`}
                   className="contact-method"
                   whileHover={{ x: 10, scale: 1.02 }}
                   transition={{ type: "spring", stiffness: 300 }}
@@ -1256,7 +1358,7 @@ const Homepage = () => {
                 </motion.a>
 
                 <motion.a 
-                  href={`https://${developerInfo.contact.github}`}
+                  href={`https://github.com/EmannuelMt}`}
                   className="contact-method"
                   whileHover={{ x: 10, scale: 1.02 }}
                   transition={{ type: "spring", stiffness: 300 }}
@@ -1274,12 +1376,13 @@ const Homepage = () => {
               </div>
             </motion.div>
 
-            <motion.form 
+            <motion.form
               className="contact-form"
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
+              onSubmit={handleContactSubmit}
             >
               <div className="form-row">
                 <div className="form-group">

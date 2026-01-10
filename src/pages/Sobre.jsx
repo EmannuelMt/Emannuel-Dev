@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import profilePhoto from '../assets/images/profilePhoto.jpg';
 import {
   FaCode,
   FaLaptopCode,
@@ -31,7 +32,8 @@ import {
   FaBook,
   FaUserTie,
   FaChartLine,
-  FaMapMarkerAlt
+  FaMapMarkerAlt,
+  FaCloud
 } from 'react-icons/fa';
 import {
   SiTypescript,
@@ -40,7 +42,12 @@ import {
   SiMongodb,
   SiPostgresql,
   SiFirebase,
-  SiFigma
+  SiFigma,
+  SiExpress,
+  SiGraphql,
+  SiDocker,
+  SiVercel,
+  SiNetlify
 } from 'react-icons/si';
 
 import './Sobre.css';
@@ -89,51 +96,48 @@ const Sobre = () => {
     }
   ];
 
-  const techSkills = [
+ const techStack = [
     {
       category: "Frontend",
-      icon: <FaLaptopCode />,
+      icon: <FaPalette />,
       color: "#61DAFB",
-      skills: [
-        { name: "JavaScript", icon: <FaJsSquare />, level: 95 },
-        { name: "React", icon: <FaReact />, level: 90 },
-        { name: "TypeScript", icon: <SiTypescript />, level: 80 },
-        { name: "Next.js", icon: <SiNextdotjs />, level: 85 },
-        { name: "HTML5", icon: <FaHtml5 />, level: 98 },
-        { name: "CSS3", icon: <FaCss3Alt />, level: 95 },
-        { name: "Tailwind", icon: <SiTailwindcss />, level: 90 }
+      technologies: [
+        { name: "React", icon: <FaReact />, level: 75 },
+        { name: "Next.js", icon: <SiNextdotjs />, level: 10 },
+        { name: "TypeScript", icon: <SiTypescript />, level: 15 },
+        { name: "Tailwind", icon: <SiTailwindcss />, level: 22 },
+        { name: "JavaScript", icon: <FaJsSquare />, level: 80 }
       ]
     },
     {
       category: "Backend",
       icon: <FaServer />,
       color: "#339933",
-      skills: [
-        { name: "Node.js", icon: <FaNodeJs />, level: 88 },
-        { name: "Python", icon: <FaPython />, level: 85 },
-        { name: "REST APIs", icon: <FaCode />, level: 90 },
-        { name: "Firebase", icon: <SiFirebase />, level: 82 }
+      technologies: [
+        { name: "Node.js", icon: <FaNodeJs />, level: 50 },
+        { name: "Express", icon: <SiExpress />, level: 28 },
+        { name: "GraphQL", icon: <SiGraphql />, level: 22 },
+        { name: "Firebase", icon: <SiFirebase />, level: 35 }
       ]
     },
     {
-      category: "Banco de Dados",
+      category: "Database",
       icon: <FaDatabase />,
       color: "#47A248",
-      skills: [
-        { name: "MongoDB", icon: <SiMongodb />, level: 85 },
-        { name: "PostgreSQL", icon: <SiPostgresql />, level: 80 },
-        { name: "Firestore", icon: <SiFirebase />, level: 83 }
+      technologies: [
+        { name: "MongoDB", icon: <SiMongodb />, level: 38 },
+        { name: "PostgreSQL", icon: <SiPostgresql />, level: 30 },
+        { name: "Firestore", icon: <SiFirebase />, level: 35 }
       ]
     },
     {
-      category: "Ferramentas",
-      icon: <FaCode />,
-      color: "#F1502F",
-      skills: [
-        { name: "Git", icon: <FaGitAlt />, level: 92 },
-        { name: "Figma", icon: <SiFigma />, level: 75 },
-        { name: "Clean Code", icon: <FaBroom />, level: 90 },
-        { name: "Responsive", icon: <FaMobileAlt />, level: 95 }
+      category: "DevOps",
+      icon: <FaCloud />,
+      color: "#2496ED",
+      technologies: [
+        { name: "Docker", icon: <SiDocker />, level: 25 },
+        { name: "Vercel", icon: <SiVercel />, level: 30 },
+        { name: "Netlify", icon: <SiNetlify />, level: 38 }
       ]
     }
   ];
@@ -265,10 +269,17 @@ const Sobre = () => {
               <span>Sobre Mim</span>
             </div>
             
-            <h1 className="hero-title">
-              Emannuel Matos
-              <span className="hero-subtitle">Desenvolvedor Web & Criador Digital</span>
-            </h1>
+            <h1 className="hero-title">Emannuel Matos</h1>
+            <span className="hero-subtitle">Desenvolvedor Full-Stack & Criador Digital</span>
+            
+            <motion.img
+              src={profilePhoto}
+              alt="Emannuel Matos"
+              className="hero-profile-photo"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            />
             
             <div className="hero-stats">
               <div className="stat">
@@ -463,14 +474,14 @@ const Sobre = () => {
                   Habilidades Técnicas
                 </h3>
                 <div className="tech-skills-grid">
-                  {techSkills.map((category, catIndex) => (
+                  {techStack.map((category, catIndex) => (
                     <div key={catIndex} className="tech-category-card">
                       <div className="category-header" style={{ color: category.color }}>
                         {category.icon}
                         <h4>{category.category}</h4>
                       </div>
                       <div className="skills-list">
-                        {category.skills.map((skill, skillIndex) => (
+                        {category.technologies.map((skill, skillIndex) => (
                           <div key={skillIndex} className="skill-item">
                             <div className="skill-info">
                               <div className="skill-icon">

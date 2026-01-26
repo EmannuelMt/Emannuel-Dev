@@ -67,7 +67,10 @@ import {
   SiNginx,
   SiElasticsearch,
   SiSocketdotio,
-  SiStyledcomponents
+  SiStyledcomponents,
+  SiDocker,
+  SiVercel,
+  SiNetlify
 } from 'react-icons/si';
 import { TypeAnimation } from 'react-type-animation';
 import { useParallax } from 'react-scroll-parallax';
@@ -274,36 +277,32 @@ const Homepage = () => {
     title: "Desenvolvedor Full Stack",
     bio: "Especialista em criar soluções digitais completas, desde a interface do usuário até a infraestrutura de back-end. Apaixonado por tecnologia, performance e código limpo.",
     stats: [
-      { value: "50+", label: "Projetos Concluídos", icon: <FaTrophy /> },
-      { value: "5+", label: "Anos de Experiência", icon: <FaMedal /> },
+      { value: "30", label: "Projetos Concluídos", icon: <FaTrophy /> },
+      { value: "1", label: "Ano de Experiência", icon: <FaMedal /> },
       { value: "100%", label: "Clientes Satisfeitos", icon: <FaStar /> },
       { value: "24/7", label: "Suporte Técnico", icon: <FaHeadset /> },
       { value: "∞", label: "Linhas de Código", icon: <FaInfinity /> },
-      { value: "99.9%", label: "Uptime", icon: <FaShieldAlt /> }
     ],
     skills: {
       frontend: [
-        { name: "React", icon: <FaReact />, level: 96, color: "#61DAFB" },
-        { name: "TypeScript", icon: <SiTypescript />, level: 94, color: "#3178C6" },
-        { name: "Vue.js", icon: <SiVuedotjs />, level: 88, color: "#4FC08D" },
-        { name: "Next.js", icon: <SiNextdotjs />, level: 92, color: "#000000" },
-        { name: "GraphQL", icon: <SiGraphql />, level: 85, color: "#E535AB" }
+        { name: "React", icon: <FaReact />, level: 75, color: "#61DAFB" },
+        { name: "TypeScript", icon: <SiTypescript />, level: 15, color: "#3178C6" },
+        { name: "Vue.js", icon: <SiVuedotjs />, level: 10, color: "#4FC08D" },
+        { name: "Next.js", icon: <SiNextdotjs />, level: 10, color: "#000000" },
+        { name: "GraphQL", icon: <SiGraphql />, level: 22, color: "#E535AB" }
       ],
       backend: [
-        { name: "Node.js", icon: <FaNodeJs />, level: 95, color: "#339933" },
-        { name: "Python", icon: <FaPython />, level: 90, color: "#3776AB" },
-        { name: "Java", icon: <FaJava />, level: 82, color: "#007396" },
-        { name: "PostgreSQL", icon: <SiPostgresql />, level: 88, color: "#336791" },
-        { name: "MongoDB", icon: <SiMongodb />, level: 85, color: "#47A248" },
-        { name: "Redis", icon: <SiRedis />, level: 80, color: "#DC382D" }
+        { name: "Node.js", icon: <FaNodeJs />, level: 50, color: "#339933" },
+        { name: "Python", icon: <FaPython />, level: 40, color: "#3776AB" },
+        { name: "Java", icon: <FaJava />, level: 12, color: "#007396" },
+        { name: "PostgreSQL", icon: <SiPostgresql />, level: 18, color: "#336791" },
+        { name: "MongoDB", icon: <SiMongodb />, level: 38, color: "#47A248" },
+        { name: "Redis", icon: <SiRedis />, level: 20, color: "#DC382D" }
       ],
       devops: [
-        { name: "Docker", icon: <FaDocker />, level: 90, color: "#2496ED" },
-        { name: "Kubernetes", icon: <SiKubernetes />, level: 82, color: "#326CE5" },
-        { name: "AWS", icon: <FaAws />, level: 85, color: "#FF9900" },
-        { name: "Terraform", icon: <SiTerraform />, level: 78, color: "#7B42BC" },
-        { name: "Jenkins", icon: <SiJenkins />, level: 80, color: "#D24939" },
-        { name: "Nginx", icon: <SiNginx />, level: 85, color: "#009639" }
+        { name: "Docker", icon: <SiDocker />, level: 25 },
+               { name: "Vercel", icon: <SiVercel />, level: 30 },
+               { name: "Netlify", icon: <SiNetlify />, level: 38 }
       ]
     },
     projects: [
@@ -585,7 +584,7 @@ const Homepage = () => {
                 animate="visible"
               >
                 <motion.a 
-                  href="#projects" 
+                  href="/portfolio" 
                   className="btn btn-primary"
                   variants={itemVariants}
                   whileHover={{ scale: 1.05, y: -3 }}

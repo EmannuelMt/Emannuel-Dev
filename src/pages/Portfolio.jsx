@@ -342,12 +342,6 @@ const Portfolio = () => {
   ];
 
   const stats = [
-    { label: 'Projetos Entregues', value: '4', icon: <FaRocket />, description: 'Soluções completas' },
-    { label: 'Tecnologias Dominadas', value: '12+', icon: <FaCode />, description: 'Stack moderno' },
-    { label: 'Satisfação do Cliente', value: '100%', icon: <FaStar />, description: 'Feedback positivo' },
-    { label: 'Performance', value: '95%', icon: <FaBolt />, description: 'Otimização máxima' },
-    { label: 'Tempo Médio', value: '9 semanas', icon: <FaCalendarAlt />, description: 'Entrega ágil' },
-    { label: 'Colaborações', value: '12+', icon: <FaUsers />, description: 'Parcerias de sucesso' }
   ];
 
   const techStack = [

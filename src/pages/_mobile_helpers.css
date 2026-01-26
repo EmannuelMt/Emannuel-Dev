@@ -1,0 +1,7 @@
+
+@media (max-width: 480px) {
+  .container { padding: 0 1rem; }
+  .stack-col { display: flex; flex-direction: column; gap: 0.75rem; }
+  .hide-mobile { display: none !important; }
+  img.responsive, .responsive-img { width: 100%; height: auto; display: block; }
+}

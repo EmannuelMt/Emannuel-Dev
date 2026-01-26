@@ -1,5 +1,3 @@
-/* Servicos.css - Versão Profissional */
-
 /* ==========================================================================
    VARIÁVEIS CSS ATUALIZADAS
    ========================================================================== */
@@ -2279,5 +2277,36 @@ body {
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+/* Mobile tweaks追加 */
+@media (max-width: 480px) {
+  .container { padding: 0 1rem; }
+  .hero-section { padding: 2rem 0; }
+  .hero-content { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .floating-shape { display: none; }
+  .hero-title { font-size: 1.6rem; }
+
+  /* Services grid -> single column */
+  .services-grid { grid-template-columns: 1fr !important; gap: 1rem !important; }
+  .service-card { padding: 1rem; }
+  .service-card .service-icon-wrapper { width: 48px; height: 48px; }
+  .service-title-wrapper h3 { font-size: 1rem; }
+
+  /* Modals and comparison full screen-ish */
+  .comparison-modal .comparison-content,
+  .service-detail-modal .service-detail-content {
+    width: calc(100vw - 2rem);
+    max-width: none;
+    margin: 0.5rem;
+  }
+
+  .search-bar { max-width: 100%; }
+  .category-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+@media (max-width: 360px) {
+  .hero-title { font-size: 1.4rem; }
+  .service-title-wrapper h3 { font-size: 0.95rem; }
 }
 

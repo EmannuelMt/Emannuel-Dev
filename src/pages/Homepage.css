@@ -1,5 +1,3 @@
-/* Homepage.css */
-
 /* ==========================================================================
    VARIÁVEIS CSS (base fornecida)
    ========================================================================== */
@@ -1395,40 +1393,33 @@ body {
 }
 
 @media (max-width: 768px) {
-  .section-title {
-    font-size: 2.25rem;
+  .container {
+    padding: 0 var(--space-md);
   }
-  
-  .hero-title {
+
+  .section-title {
     font-size: 2.5rem;
   }
   
-  .hero-stats {
-    grid-template-columns: repeat(2, 1fr);
+  .section-label {
+    font-size: 0.75rem;
   }
-  
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-  
-  .project-actions {
-    flex-direction: column;
-  }
-  
-  .project-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-sm);
-  }
-  
-  .project-details {
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-  
+
   .btn {
     width: 100%;
-    justify-content: center;
+    padding: var(--space-sm);
+  }
+
+  .hero-section {
+    padding: var(--space-lg) 0;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.25rem;
   }
 }
 
@@ -1678,100 +1669,33 @@ body {
 }
 
 @media (max-width: 768px) {
-  .about-me-content {
-    grid-template-columns: 1fr;
-    gap: var(--space-2xl);
-  }
-
-  .about-me-card {
-    padding: var(--space-xl);
-  }
-
-  .about-me-highlights {
-    grid-template-columns: 1fr;
-  }
-
-  .about-me-paragraph {
-    font-size: 1rem;
-    text-align: left;
-  }
-
-  .about-me-card-visual {
-    max-width: 300px;
-  }
-
-  .about-me-avatar {
-    width: 150px;
-    height: 150px;
-  }
-
-  .about-me-avatar svg {
-    font-size: 4rem;
-  }
-}
-
-@media (max-width: 480px) {
   .container {
     padding: 0 var(--space-md);
   }
+
+  .section-title {
+    font-size: 2.5rem;
+  }
   
+  .section-label {
+    font-size: 0.75rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: var(--space-sm);
+  }
+
+  .hero-section {
+    padding: var(--space-lg) 0;
+  }
+
   .hero-title {
     font-size: 2rem;
   }
   
   .hero-subtitle {
-    font-size: 1.125rem;
-  }
-  
-  .hero-stats {
-    grid-template-columns: 1fr;
-  }
-  
-  .stat-card {
-    padding: var(--space-lg);
-  }
-  
-  .hero-actions {
-    flex-direction: column;
-  }
-  
-  .section-title {
-    font-size: 1.875rem;
-  }
-  
-  .faq-question h3 {
-    font-size: 1rem;
-  }
-
-  .about-me-content {
-    grid-template-columns: 1fr;
-    gap: var(--space-2xl);
-  }
-
-  .about-me-card {
-    padding: var(--space-xl);
-  }
-
-  .about-me-highlights {
-    grid-template-columns: 1fr;
-  }
-
-  .about-me-paragraph {
-    font-size: 1rem;
-    text-align: left;
-  }
-
-  .about-me-card-visual {
-    max-width: 300px;
-  }
-
-  .about-me-avatar {
-    width: 150px;
-    height: 150px;
-  }
-
-  .about-me-avatar svg {
-    font-size: 4rem;
+    font-size: 1.25rem;
   }
 }
 

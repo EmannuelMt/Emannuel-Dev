@@ -1,59 +1,272 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FaGithub, FaLinkedin, FaEnvelope, FaHeart, 
   FaWhatsapp, FaArrowUp, FaCode, FaRocket,
-  FaRegClock, FaShieldAlt, FaAward, FaCrown
+  FaRegClock, FaShieldAlt, FaAward, FaCrown,
+  FaExternalLinkAlt, FaCheck, FaPaperPlane,
+  FaPhoneAlt, FaMapMarkerAlt, FaStar,
+  FaChevronRight, FaGlobeAmericas, FaLaptopCode,
+  FaUsers, FaLightbulb, FaChartLine,
+  FaBuilding, FaRss, FaLock, FaBolt
 } from 'react-icons/fa';
-import logo from '../../assets/images/logo.png';
+import { SiNextdotjs, SiReact, SiNodedotjs, SiTypescript, SiTailwindcss } from 'react-icons/si';
 import './Footer.css';
 
-export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
-  const [hoveredLink, setHoveredLink] = useState(null);
+// Componente de Tech Badge
+const TechBadge = ({ icon: Icon, label, color }) => (
+  <motion.div 
+    className="tech-badge"
+    style={{ '--badge-color': color }}
+    initial={{ scale: 0, opacity: 0 }}
+    animate={{ scale: 1, opacity: 1 }}
+    transition={{ delay: Math.random() * 0.5 }}
+    whileHover={{ 
+      scale: 1.1, 
+      y: -5,
+      transition: { type: "spring", stiffness: 300 }
+    }}
+  >
+    <Icon className="tech-icon" />
+    <span className="tech-label">{label}</span>
+  </motion.div>
+);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+// Componente de Progress Bar
+const ScrollProgress = () => {
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateScrollProgress = () => {
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const currentProgress = (window.scrollY / totalScroll) * 100;
+      setScrollProgress(currentProgress);
+    };
+
+    window.addEventListener('scroll', updateScrollProgress);
+    return () => window.removeEventListener('scroll', updateScrollProgress);
+  }, []);
+
+  return (
+    <div className="scroll-progress-container">
+      <div className="scroll-progress-track">
+        <motion.div 
+          className="scroll-progress-bar"
+          initial={{ width: 0 }}
+          animate={{ width: `${scrollProgress}%` }}
+          transition={{ type: "spring", damping: 25 }}
+        />
+      </div>
+    </div>
+  );
+};
+
+// Componente de Newsletter Modal
+const NewsletterModal = ({ isOpen, onClose, onSubmit }) => {
+  const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    setIsSuccess(true);
+    onSubmit(email);
+    setEmail('');
+    
+    setTimeout(() => {
+      setIsSuccess(false);
+      onClose();
+    }, 2000);
   };
 
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (email) {
-      console.log('Subscribed:', email);
-      setIsSubscribed(true);
-      setEmail('');
-      setTimeout(() => setIsSubscribed(false), 3000);
-    }
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div 
+          className="newsletter-modal-overlay"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+        >
+          <motion.div 
+            className="newsletter-modal"
+            initial={{ scale: 0.8, opacity: 0, y: 50 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.8, opacity: 0, y: 50 }}
+            transition={{ type: "spring", damping: 25 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button className="modal-close" onClick={onClose}>
+              &times;
+            </button>
+            
+            <div className="modal-content">
+              <motion.div 
+                className="modal-icon"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              >
+                <FaPaperPlane />
+              </motion.div>
+              
+              <h3 className="modal-title">Inscreva-se na Newsletter</h3>
+              <p className="modal-description">
+                Receba insights exclusivos sobre tecnologia e desenvolvimento
+              </p>
+              
+              <form onSubmit={handleSubmit} className="modal-form">
+                <div className="modal-input-group">
+                  <input
+                    type="email"
+                    placeholder="seu@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="modal-input"
+                  />
+                  <motion.button 
+                    type="submit"
+                    className="modal-submit-btn"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Enviando...' : 'Inscrever'}
+                  </motion.button>
+                </div>
+              </form>
+              
+              {isSuccess && (
+                <motion.div 
+                  className="success-message"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <FaCheck /> Inscrição realizada com sucesso!
+                </motion.div>
+              )}
+              
+              <p className="modal-disclaimer">
+                <FaLock /> Seus dados estão seguros conosco
+              </p>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default function Footer() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activeHover, setActiveHover] = useState(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    
+    const footer = document.querySelector('.footer');
+    if (footer) observer.observe(footer);
+    
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+  const handleNewsletterSubmit = (email) => {
+    console.log('Newsletter subscription:', email);
   };
 
   const quickLinks = [
-    { label: 'Início', href: '#hero', icon: <FaRocket /> },
-    { label: 'Sobre', href: '#sobre', icon: <FaCode /> },
-    { label: 'Serviços', href: '#servicos', icon: <FaCrown /> },
-    { label: 'Portfólio', href: '#portfolio', icon: <FaAward /> },
-    { label: 'Contato', href: '#contato', icon: <FaEnvelope /> }
+    { 
+      label: 'Início', 
+      href: '#home', 
+      icon: <FaRocket />,
+      description: 'Voltar ao topo'
+    },
+    { 
+      label: 'Serviços', 
+      href: '#services', 
+      icon: <FaCode />,
+      description: 'Nossas soluções'
+    },
+    { 
+      label: 'Projetos', 
+      href: '#projects', 
+      icon: <FaAward />,
+      description: 'Portfólio completo'
+    },
+    { 
+      label: 'Sobre', 
+      href: '#about', 
+      icon: <FaBuilding />,
+      description: 'Nossa história'
+    },
+    { 
+      label: 'Contato', 
+      href: '#contact', 
+      icon: <FaEnvelope />,
+      description: 'Fale conosco'
+    }
   ];
 
   const services = [
-    'Desenvolvimento Web Full-Stack',
-    'Sistemas Personalizados',
-    'Landing Pages Premium',
-    'E-commerce Completo',
-    'Manutenção & Suporte',
-    'Consultoria Técnica'
+    { 
+      name: 'Desenvolvimento Full-Stack', 
+      icon: <FaCode />,
+      tech: 'React · Node · TypeScript'
+    },
+    { 
+      name: 'Sistemas Personalizados', 
+      icon: <FaLightbulb />,
+      tech: 'Soluções sob medida'
+    },
+    { 
+      name: 'E-commerce', 
+      icon: <FaGlobeAmericas />,
+      tech: 'Lojas virtuais completas'
+    },
+    { 
+      name: 'Consultoria', 
+      icon: <FaChartLine />,
+      tech: 'Estratégia e performance'
+    }
   ];
 
   const contactInfo = [
     {
       icon: <FaEnvelope />,
-      text: 'emannueldevfullstacksolutions@gmail.com',
-      href: 'mailto:emannueldevfullstacksolutions@gmail.com'
+      text: 'contato@emannueldev.com',
+      href: 'mailto:contato@emannueldev.com',
+      label: 'Email profissional'
     },
     {
       icon: <FaWhatsapp />,
-      text: '(62) 98431-7595',
-      href: 'https://wa.me/5562984317595'
+      text: '+55 (62) 98431-7595',
+      href: 'https://wa.me/5562984317595',
+      label: 'WhatsApp direto'
+    },
+    {
+      icon: <FaMapMarkerAlt />,
+      text: 'Goiânia, Goiás',
+      href: '#location',
+      label: 'Localização'
     }
   ];
 
@@ -61,301 +274,406 @@ export default function Footer() {
     {
       icon: <FaGithub />,
       label: 'GitHub',
-      href: 'https://github.com',
-      color: '#181717'
+      href: 'https://github.com/emannuelmatos',
+      username: '@emannuelmatos'
     },
     {
       icon: <FaLinkedin />,
       label: 'LinkedIn',
-      href: 'https://linkedin.com',
-      color: '#0A66C2'
+      href: 'https://linkedin.com/in/emannuelmatos',
+      username: 'in/emannuelmatos'
     },
     {
       icon: <FaWhatsapp />,
       label: 'WhatsApp',
       href: 'https://wa.me/5562984317595',
-      color: '#25D366'
+      username: '+55 62 98431-7595'
     }
   ];
 
+  const techStack = [
+    { icon: SiReact, label: 'React', color: '#61DAFB' },
+    { icon: SiNextdotjs, label: 'Next.js', color: '#FFFFFF' },
+    { icon: SiNodedotjs, label: 'Node.js', color: '#339933' },
+    { icon: SiTypescript, label: 'TypeScript', color: '#3178C6' },
+    { icon: SiTailwindcss, label: 'Tailwind', color: '#06B6D4' }
+  ];
+
+  const stats = [
+    { value: '50+', label: 'Projetos', icon: <FaAward /> },
+    { value: '100%', label: 'Satisfação', icon: <FaStar /> },
+    { value: '24/7', label: 'Suporte', icon: <FaRegClock /> },
+    { value: '5+', label: 'Anos Exp', icon: <FaChartLine /> }
+  ];
+
   const footerVariants = {
-    hidden: { opacity: 0, y: 50 },
+    hidden: { opacity: 0, y: 100 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
         duration: 0.8,
-        staggerChildren: 0.1
+        staggerChildren: 0.15,
+        ease: [0.22, 1, 0.36, 1]
       }
     }
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { 
+      opacity: 0, 
+      y: 30,
+      scale: 0.95 
+    },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5 }
+      scale: 1,
+      transition: {
+        duration: 0.6,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  const cardHoverVariants = {
+    hover: {
+      y: -10,
+      boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 25
+      }
     }
   };
 
   return (
-    <motion.footer 
-      className="footer"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-      variants={footerVariants}
-    >
-      {/* Newsletter Section */}
-      <div className="newsletter-section">
-        <div className="container">
-          <motion.div className="newsletter-content" variants={itemVariants}>
-            <div className="newsletter-icon">
-              <FaEnvelope />
-            </div>
-            <div className="newsletter-text">
-              <h3>Receba Novidades Exclusivas</h3>
-              <p>Inscreva-se para receber dicas de tecnologia e ofertas especiais</p>
-            </div>
-            <form onSubmit={handleSubscribe} className="newsletter-form">
-              <div className="input-group">
-                <input
-                  type="email"
-                  placeholder="Seu melhor email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
+    <>
+      <ScrollProgress />
+      
+      <motion.footer 
+        className="footer"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+        variants={footerVariants}
+      >
+        {/* Decorative Elements */}
+        <div className="footer-gradient-overlay" />
+        <div className="footer-grid-pattern" />
+        
+        {/* Main Footer Content */}
+        <div className="footer-main-content">
+          <div className="container">
+            <div className="footer-grid">
+              {/* Brand Column */}
+              <motion.div 
+                className="footer-brand-column"
+                variants={itemVariants}
+                whileHover="hover"
+                variants={cardHoverVariants}
+              >
+                <div className="brand-header">
+                  <motion.div 
+                    className="brand-logo-container"
+                    whileHover={{ rotate: 5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <div className="brand-logo-badge">
+                      <FaCrown />
+                    </div>
+                    <h3 className="brand-name">
+                      Emannuel<span className="brand-name-highlight">Dev</span>
+                    </h3>
+                  </motion.div>
+                  
+                  <p className="brand-tagline">
+                    Soluções digitais premium com foco em performance e experiência
+                  </p>
+                </div>
+                
+                <div className="brand-tech-stack">
+                  <h4 className="tech-stack-title">Tech Stack</h4>
+                  <div className="tech-stack-grid">
+                    {techStack.map((tech, index) => (
+                      <TechBadge key={index} {...tech} />
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="brand-stats">
+                  {stats.map((stat, index) => (
+                    <motion.div 
+                      key={index}
+                      className="stat-item"
+                      whileHover={{ scale: 1.05 }}
+                      variants={itemVariants}
+                    >
+                      <div className="stat-icon">
+                        {stat.icon}
+                      </div>
+                      <div className="stat-content">
+                        <span className="stat-value">{stat.value}</span>
+                        <span className="stat-label">{stat.label}</span>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* Links Column */}
+              <motion.div 
+                className="footer-links-column"
+                variants={itemVariants}
+              >
+                <h4 className="column-title">
+                  <FaBolt className="title-icon" />
+                  Navegação
+                </h4>
+                
+                <ul className="nav-links">
+                  {quickLinks.map((link, index) => (
+                    <motion.li 
+                      key={index}
+                      className="nav-link-item"
+                      onHoverStart={() => setActiveHover(index)}
+                      onHoverEnd={() => setActiveHover(null)}
+                      whileHover={{ x: 10 }}
+                    >
+                      <a 
+                        href={link.href}
+                        className="nav-link"
+                        aria-label={link.description}
+                      >
+                        <motion.div 
+                          className="link-icon-wrapper"
+                          animate={{ 
+                            rotate: activeHover === index ? 10 : 0,
+                            scale: activeHover === index ? 1.2 : 1
+                          }}
+                        >
+                          {link.icon}
+                        </motion.div>
+                        <div className="link-content">
+                          <span className="link-text">{link.label}</span>
+                          <span className="link-description">{link.description}</span>
+                        </div>
+                        <motion.div 
+                          className="link-chevron"
+                          animate={{ 
+                            x: activeHover === index ? 5 : 0,
+                            opacity: activeHover === index ? 1 : 0.5
+                          }}
+                        >
+                          <FaChevronRight />
+                        </motion.div>
+                      </a>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+
+              {/* Services Column */}
+              <motion.div 
+                className="footer-services-column"
+                variants={itemVariants}
+              >
+                <h4 className="column-title">
+                  <FaCode className="title-icon" />
+                  Serviços
+                </h4>
+                
+                <div className="services-grid">
+                  {services.map((service, index) => (
+                    <motion.div 
+                      key={index}
+                      className="service-card"
+                      variants={itemVariants}
+                      whileHover={{ 
+                        scale: 1.05,
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)'
+                      }}
+                    >
+                      <div className="service-icon">
+                        {service.icon}
+                      </div>
+                      <div className="service-content">
+                        <h5 className="service-name">{service.name}</h5>
+                        <p className="service-tech">{service.tech}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+                
                 <motion.button 
-                  type="submit"
-                  className="subscribe-btn"
-                  whileHover={{ scale: 1.05 }}
+                  className="cta-button"
+                  onClick={openModal}
+                  whileHover={{ 
+                    scale: 1.05,
+                    boxShadow: '0 10px 30px rgba(16, 185, 129, 0.3)'
+                  }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  {isSubscribed ? 'Inscrito!' : 'Inscrever'}
+                  <FaRss className="cta-icon" />
+                  <span>Solicitar Orçamento</span>
                 </motion.button>
-              </div>
-              <p className="privacy-note">
-                <FaShieldAlt /> Seu email está seguro. Sem spam.
-              </p>
-            </form>
-          </motion.div>
-        </div>
-      </div>
+              </motion.div>
 
-      {/* Main Footer Content */}
-      <div className="footer-main">
-        <div className="container">
-          <div className="footer-grid">
-            {/* Brand Section */}
-            <motion.div className="footer-brand" variants={itemVariants}>
-              <div className="brand-logo">
-                <img src={logo} alt="Emannuel Dev Full Stack Solutions" />
-                <div className="logo-badge">
-                  <FaCrown />
-                  <span>Premium</span>
-                </div>
-              </div>
-              <p className="brand-tagline">
-                Transformando ideias em realidade digital com excelência técnica 
-                e soluções inovadoras.
-              </p>
-              <div className="brand-stats">
-                <div className="stat">
-                  <FaAward />
-                  <div>
-                    <span className="stat-number">50+</span>
-                    <span className="stat-label">Projetos</span>
-                  </div>
-                </div>
-                <div className="stat">
-                  <FaRegClock />
-                  <div>
-                    <span className="stat-number">24h</span>
-                    <span className="stat-label">Suporte</span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Quick Links */}
-            <motion.div className="footer-links" variants={itemVariants}>
-              <h4 className="section-title">
-                <FaRocket />
-                <span>Navegação Rápida</span>
-              </h4>
-              <ul className="links-list">
-                {quickLinks.map((link, index) => (
-                  <motion.li 
-                    key={index}
-                    whileHover={{ x: 5 }}
-                    onHoverStart={() => setHoveredLink(index)}
-                    onHoverEnd={() => setHoveredLink(null)}
-                  >
-                    <a href={link.href}>
-                      <span className="link-icon">{link.icon}</span>
-                      <span className="link-text">{link.label}</span>
-                      {hoveredLink === index && (
-                        <motion.span 
-                          className="link-hover"
-                          layoutId="hover"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                        />
-                      )}
-                    </a>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {/* Services */}
-            <motion.div className="footer-services" variants={itemVariants}>
-              <h4 className="section-title">
-                <FaCode />
-                <span>Serviços Premium</span>
-              </h4>
-              <ul className="services-list">
-                {services.map((service, index) => (
-                  <motion.li 
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    whileHover={{ x: 5 }}
-                  >
-                    <span className="service-bullet">•</span>
-                    {service}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {/* Contact & Social */}
-            <motion.div className="footer-contact" variants={itemVariants}>
-              <h4 className="section-title">
-                <FaEnvelope />
-                <span>Contato Direto</span>
-              </h4>
-              
-              <div className="contact-info">
-                {contactInfo.map((info, index) => (
-                  <a 
-                    key={index}
-                    href={info.href}
-                    className="contact-item"
-                    target={info.href.includes('http') ? '_blank' : '_self'}
-                    rel="noopener noreferrer"
-                  >
-                    <div className="contact-icon">{info.icon}</div>
-                    <span>{info.text}</span>
-                  </a>
-                ))}
-              </div>
-
-              <div className="social-section">
-                <h5>Conecte-se Comigo</h5>
-                <div className="social-links">
-                  {socialLinks.map((social, index) => (
-                    <motion.a
+              {/* Contact Column */}
+              <motion.div 
+                className="footer-contact-column"
+                variants={itemVariants}
+              >
+                <h4 className="column-title">
+                  <FaEnvelope className="title-icon" />
+                  Contato
+                </h4>
+                
+                <div className="contact-info-grid">
+                  {contactInfo.map((info, index) => (
+                    <motion.a 
                       key={index}
-                      href={social.href}
-                      className="social-link"
-                      style={{ '--social-color': social.color }}
-                      target="_blank"
+                      href={info.href}
+                      className="contact-item"
+                      target={info.href.includes('http') ? '_blank' : '_self'}
                       rel="noopener noreferrer"
-                      aria-label={social.label}
+                      variants={itemVariants}
                       whileHover={{ 
-                        y: -5,
-                        scale: 1.1,
-                        boxShadow: `0 10px 20px ${social.color}40`
+                        x: 5,
+                        backgroundColor: 'rgba(255, 255, 255, 0.1)'
                       }}
-                      whileTap={{ scale: 0.9 }}
                     >
-                      <div className="social-icon-wrapper">
-                        {social.icon}
+                      <div className="contact-icon">
+                        {info.icon}
                       </div>
-                      <span className="social-label">{social.label}</span>
+                      <div className="contact-content">
+                        <span className="contact-text">{info.text}</span>
+                        <span className="contact-label">{info.label}</span>
+                      </div>
                     </motion.a>
                   ))}
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer Bottom */}
-      <div className="footer-bottom">
-        <div className="container">
-          <div className="bottom-content">
-            <motion.p 
-              className="copyright"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-            >
-              &copy; 2024 Emannuel Dev Full Stack Solutions. Todos os direitos reservados.
-            </motion.p>
-            
-            <div className="bottom-links">
-              <a href="/politica-de-privacidade">Política de Privacidade</a>
-              <span className="divider">•</span>
-              <a href="/termos-de-uso">Termos de Uso</a>
-              <span className="divider">•</span>
-              <a href="/faq">FAQ</a>
+                
+                <div className="social-section">
+                  <h5 className="social-title">Conecte-se</h5>
+                  <div className="social-links">
+                    {socialLinks.map((social, index) => (
+                      <motion.a
+                        key={index}
+                        href={social.href}
+                        className="social-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variants={itemVariants}
+                        whileHover={{ 
+                          scale: 1.1,
+                          y: -5
+                        }}
+                      >
+                        <div className="social-icon">
+                          {social.icon}
+                        </div>
+                        <div className="social-content">
+                          <span className="social-platform">{social.label}</span>
+                          <span className="social-username">{social.username}</span>
+                        </div>
+                      </motion.a>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
             </div>
-            
-            <motion.p 
-              className="made-with"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.7 }}
-            >
-              <span>Feito com</span>
-              <motion.span 
-                className="heart-container"
-                animate={{ 
-                  scale: [1, 1.2, 1],
-                }}
-                transition={{ 
-                  repeat: Infinity, 
-                  duration: 1.5,
-                  ease: "easeInOut"
-                }}
-              >
-                <FaHeart className="heart-icon" />
-              </motion.span>
-              <span>, código limpo e café premium</span>
-            </motion.p>
           </div>
-          
-          {/* Back to Top Button */}
-          <motion.button 
-            className="back-to-top"
-            onClick={scrollToTop}
-            whileHover={{ scale: 1.1, y: -5 }}
-            whileTap={{ scale: 0.9 }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9 }}
-          >
-            <FaArrowUp />
-            <span>Voltar ao Topo</span>
-          </motion.button>
         </div>
-      </div>
 
-      {/* Watermark */}
-      <div className="watermark">
-        <span>Emannuel Matos</span>
-        <span className="separator">•</span>
-        <span>Full Stack Developer</span>
-        <span className="separator">•</span>
-        <span>Soluções Digitais</span>
-      </div>
-    </motion.footer>
+        {/* Footer Bottom Bar */}
+        <div className="footer-bottom-bar">
+          <div className="container">
+            <div className="bottom-content">
+              <motion.div 
+                className="copyright"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+              >
+                <span className="copyright-year">© {new Date().getFullYear()}</span>
+                <span className="copyright-name">Emannuel Dev Solutions</span>
+                <span className="copyright-rights">Todos os direitos reservados</span>
+              </motion.div>
+              
+              <div className="bottom-links">
+                <a href="/privacy" className="bottom-link">Privacidade</a>
+                <span className="link-separator">•</span>
+                <a href="/terms" className="bottom-link">Termos</a>
+                <span className="link-separator">•</span>
+                <a href="/cookies" className="bottom-link">Cookies</a>
+              </div>
+              
+              <motion.div 
+                className="made-with-love"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.7 }}
+                whileHover={{ scale: 1.05 }}
+              >
+                <span>Feito com</span>
+                <motion.span 
+                  className="heart"
+                  animate={{ 
+                    scale: [1, 1.2, 1],
+                  }}
+                  transition={{ 
+                    repeat: Infinity,
+                    duration: 1.5,
+                    ease: "easeInOut"
+                  }}
+                >
+                  <FaHeart />
+                </motion.span>
+                <span>por Emannuel</span>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+
+        {/* Back to Top */}
+        <motion.button 
+          className="back-to-top"
+          onClick={scrollToTop}
+          aria-label="Voltar ao topo"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ 
+            opacity: isVisible ? 1 : 0,
+            y: isVisible ? 0 : 20
+          }}
+          whileHover={{ 
+            scale: 1.1,
+            boxShadow: '0 10px 30px rgba(16, 185, 129, 0.4)'
+          }}
+          whileTap={{ scale: 0.9 }}
+        >
+          <motion.div 
+            className="arrow-container"
+            animate={{ 
+              y: [0, -5, 0],
+            }}
+            transition={{ 
+              repeat: Infinity,
+              duration: 2,
+              ease: "easeInOut"
+            }}
+          >
+            <FaArrowUp className="arrow-icon" />
+          </motion.div>
+        </motion.button>
+      </motion.footer>
+
+      <NewsletterModal 
+        isOpen={isModalOpen}
+        onClose={closeModal}
+        onSubmit={handleNewsletterSubmit}
+      />
+    </>
   );
 }

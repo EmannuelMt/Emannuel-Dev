@@ -280,23 +280,6 @@ const Sobre = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             />
-            
-            <div className="hero-stats">
-              <div className="stat">
-                <div className="stat-number">20</div>
-                <div className="stat-label">Anos</div>
-              </div>
-              <div className="stat-divider"></div>
-              <div className="stat">
-                <div className="stat-number">50+</div>
-                <div className="stat-label">Projetos</div>
-              </div>
-              <div className="stat-divider"></div>
-              <div className="stat">
-                <div className="stat-number">100%</div>
-                <div className="stat-label">Dedicação</div>
-              </div>
-            </div>
           </motion.div>
         </div>
       </section>
